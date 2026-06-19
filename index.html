@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="description" content="Video as Data for Dexterity — CoRL 2026 Workshop on human demonstrations, generative synthesis, and world models for scalable dexterous manipulation.">
+  <meta name="keywords" content="Video as Data for Dexterity, CoRL 2026, Workshop, Dexterous Manipulation, World Models, Video Generation, Robot Learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video as Data for Dexterity — CoRL 2026 Workshop</title>
+
+  <link href="./data/css" rel="stylesheet">
+  <link rel="stylesheet" href="./data/bulma.min.css">
+  <link rel="stylesheet" href="./data/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./data/academicons.min.css">
+  <link rel="stylesheet" href="./data/index.css">
+  <link rel="icon" href="https://opensun3d.github.io/static/images/favicon.svg">
+  <script src="./data/jquery.min.js"></script>
+  <script defer src="./data/fontawesome.all.min.js"></script>
+
+  <!--
+    ============================ TODO FOR ORGANIZERS ============================
+    All photos and homepage links are wired in. Remaining items:
+    1. DATES / ROOM: CoRL 2026 date & location are not finalized in the proposal;
+       update the hero banner and schedule once announced (currently "TBD").
+    2. OPENREVIEW + DEADLINES: fill in the Call for Papers links/dates when live.
+    3. HERO IMAGE: data/herobanner.png is the header background — swap if desired.
+    ============================================================================
+  -->
+
+  <style>
+    .page-header1 {
+      background-image: url('data/herobanner.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-color: rgba(0, 0, 0, 0.35);
+      background-blend-mode: overlay;
+      min-height: 60vh;
+      padding-bottom: 1.5rem;
+    }
+    .rcorners1 {
+      border-radius: 10px;
+      background: #ffffffd0;
+      padding: 5px;
+      font-size: 120%;
+      color: #5c5c5c;
+    }
+    .button {
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 5px 15px 5px 15px;
+    }
+
+    /* Fill the viewport instead of sitting in a narrow 960px central column
+       (Bulma's default is-max-desktop caps at 960px, which looks tiny on wide
+       / high-DPI displays). Scale with the window, capped for readability. */
+    .container.is-max-desktop { max-width: min(1400px, 92vw) !important; }
+    html { font-size: 18px; }
+
+    /* ---- Speaker/organizer card image: force 1:1 square ---- */
+    .card .card-image figure {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+    .card .card-image figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ---- Core challenge cards ---- */
+    .challenge-box {
+      background: #f7f9ff;
+      border-left: 4px solid #3273dc;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 1.2rem;
+    }
+    .challenge-box h4 { margin-bottom: 0.4rem; color: #2a4b9b; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== HERO HEADER ========== -->
+  <section class="hero page-header1">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title" style="color:white">
+              Video as Data for Dexterity
+            </h1>
+            <h2 class="is-size-5" style="color:white">
+              Human Demonstrations, Generative Synthesis, and World Models for Scalable Manipulation
+            </h2>
+            <br>
+            <h1 class="is-size-5" style="color:white"><b>Workshop at CoRL 2026</b></h1>
+            <h1 class="is-size-5" style="color:white"><b>Half-Day &nbsp;|&nbsp; Date &amp; Location: TBD</b></h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IN-PAGE NAV ========== -->
+  <div style="text-align:center; padding: 1rem 0 0.5rem 0;">
+    <a href="#overview" class="button"><strong>Overview</strong></a>
+    <a href="#challenges" class="button"><strong>Challenges</strong></a>
+    <a href="#speakers" class="button"><strong>Speakers</strong></a>
+    <a href="#schedule" class="button"><strong>Schedule</strong></a>
+    <a href="#cfp" class="button"><strong>Call for Papers</strong></a>
+    <a href="#organizers" class="button"><strong>Organizers</strong></a>
+  </div>
+
+  <!-- ========== Overview ========== -->
+  <section class="section" id="overview">
+    <div class="container is-max-desktop">
+      <div class="container is-max-desktop content">
+        <h2 class="title">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            Dexterous manipulation remains a stubborn open problem in robot learning. Human hands fluently
+            perform tool use, food preparation, in-hand reorientation, and deformable-object manipulation,
+            yet multi-fingered robot systems still trail simple parallel-jaw grippers on success rate,
+            generalization, and long-horizon stability. The central bottleneck is <strong>data</strong>:
+            collecting interaction data with multi-fingered hands is slow, expensive, and fragile, owing to
+            hardware wear, teleoperation complexity, and contact dynamics that simulators do not faithfully
+            reproduce. This workshop is organized around one question:
+            <em>how can video&mdash;whether passively observed, generatively synthesized, or rolled out by a
+            learned world model&mdash;become the dominant source of supervision and simulation for dexterous
+            manipulation?</em>
+          </p>
+          <p>
+            Three threads are converging on this question: (1) internet- and ego-scale <strong>human videos</strong>
+            used as a substitute for robot data despite missing actions and an embodiment gap;
+            (2) language-conditioned <strong>generative video models</strong> (Sora, Veo, Cosmos, RoboDreamer,
+            Gen2Act) that synthesize manipulation trajectories to augment scarce datasets and surface rare
+            interactions; and (3) action-conditioned <strong>video world models</strong> that are becoming usable
+            as cheap, photorealistic alternatives to physics simulators for rollout, planning, and evaluation&mdash;
+            particularly for deformables and multi-finger contacts where physics simulation is brittle.
+          </p>
+          <p>
+            These threads have progressed mostly independently. The opportunity is to <strong>fuse</strong> them:
+            a generated video is a hallucinated demonstration, a demonstration is a one-step world model, and a
+            world model is just an action-conditioned long video. Treating them as facets of one object reframes
+            data scarcity in dexterous manipulation as a question about video supervision, generation, and
+            simulation <em>jointly</em>. The intended audience spans dexterous manipulation, video generation,
+            imitation/RL, world models, and simulation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Core Challenges ========== -->
+  <section class="section" style="margin-top:-30px" id="challenges">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Core Challenges &amp; Research Questions</h2>
+      <p>The workshop focuses on four open problems, each of which anchors one invited talk.</p>
+
+      <div class="challenge-box">
+        <h4>1. Embodiment and action-label gap</h4>
+        <p>
+          Human videos contain only pixels, not actions, and the hand morphology rarely matches the robot.
+          VideoDex, MAPLE, ViViDex, Human2Sim2Robot, and DexMan each solve a slice. It remains unclear which
+          retargeting losses, latent action representations, or co-training recipes best transfer fine-grained
+          finger-level skills under embodiment mismatch.
+        </p>
+      </div>
+
+      <div class="challenge-box">
+        <h4>2. Physical fidelity of generative video</h4>
+        <p>
+          Frontier video models (Sora, Veo, Cosmos, Kling) produce visually compelling outputs that frequently
+          violate contact physics, object permanence, and the dynamics of the robot's specific hand. Which
+          evaluation signals correlate with downstream policy success, and how can we constrain generation so
+          synthetic trajectories supervise rather than mislead?
+        </p>
+      </div>
+
+      <div class="challenge-box">
+        <h4>3. World models as substitute simulators</h4>
+        <p>
+          Physics simulators struggle with multi-finger contacts, granular media, cloth, and food.
+          Action-conditioned video world models (DreamGen, DreamerV3, UniSim, Genie Envisioner, Vid2World,
+          DexWM, VPP) promise a cheap alternative. What is required to support stable closed-loop rollout,
+          value estimation, and policy evaluation for multi-fingered hands?
+        </p>
+      </div>
+
+      <div class="challenge-box">
+        <h4>4. Unifying the three threads</h4>
+        <p>
+          If a generated video is a demonstration, and a world model is an action-conditioned video, can a
+          single pretrained video model serve all three roles&mdash;supervision, augmentation, simulation&mdash;
+          for dexterous manipulation? What benchmarks, datasets, and metrics would make this comparison tractable?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Invited Speakers ========== -->
+  <section class="section" style="margin-top:-30px" id="speakers">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Confirmed Invited Speakers</h2>
+      <br>
+      <div class="columns is-centered is-variable is-0">
+
+        <div class="column is-one-quarter">
+          <a href="https://homangab.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/homanga.jpeg" alt="Homanga Bharadhwaj">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Homanga Bharadhwaj</p>
+                <p class="subtitle is-7">Johns Hopkins University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://duanjiafei.com/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/jiafei.jpg" alt="Jiafei Duan">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Jiafei Duan</p>
+                <p class="subtitle is-7">National University of Singapore</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://pvtokmakov.github.io/home/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/pavel.jpeg" alt="Pavel Tokmakov">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Pavel Tokmakov</p>
+                <p class="subtitle is-7">Toyota Research Institute</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://krrish94.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/krishna.png" alt="Krishna Murthy Jatavallabhula">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Krishna Murthy Jatavallabhula</p>
+                <p class="subtitle is-7">Johns Hopkins University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Schedule ========== -->
+  <section class="section" style="margin-top:-30px" id="schedule">
+    <div class="container is-max-desktop">
+      <h2 class="title">Schedule <small style="font-size:0.5em; color:#888">(Half-day, ~4 hours with breaks)</small></h2>
+      <p style="color:#888; font-size:0.9em">Exact clock times will be set once the CoRL 2026 program is finalized.</p>
+      <div class="table-container" style="max-width:760px; margin:0 auto">
+        <table class="table is-striped is-hoverable is-fullwidth has-text-centered is-size-6">
+          <thead>
+            <tr><th>Session</th><th>Details</th><th>Duration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Opening Framing</td><td>Organizers present the central question, three threads, and four open problems</td><td>15 min</td></tr>
+            <tr><td>Invited Talk 1</td><td>Homanga Bharadhwaj</td><td>25 min</td></tr>
+            <tr><td>Invited Talk 2</td><td>Jiafei Duan</td><td>25 min</td></tr>
+            <tr><td>Invited Talk 3</td><td>Pavel Tokmakov</td><td>25 min</td></tr>
+            <tr><td>Invited Talk 4</td><td>Krishna Murthy Jatavallabhula</td><td>25 min</td></tr>
+            <tr><td>Contributed Spotlights</td><td>5 &times; 3-min lightning pitches preceding the poster session</td><td>15 min</td></tr>
+            <tr><td>Poster Session &amp; Coffee</td><td>All accepted papers</td><td>30 min</td></tr>
+            <tr><td>Panel Discussion</td><td>&ldquo;One video model for everything?&rdquo; &mdash; all speakers plus a junior panelist</td><td>30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Call for Papers ========== -->
+  <section class="section" style="margin-top:-30px" id="cfp">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Call for Papers</h2>
+      <p>
+        We solicit <strong>extended abstracts up to 4 pages</strong> (excluding references), submitted on
+        <strong>OpenReview</strong>. The workshop is <strong>non-archival</strong>. We explicitly welcome:
+      </p>
+      <ul>
+        <li>Early-stage or in-progress work</li>
+        <li>Negative results that highlight gaps between video models and dexterous-manipulation requirements</li>
+        <li>Systems and data-collection contributions</li>
+        <li>Position papers</li>
+      </ul>
+      <p>
+        Each submission receives lightweight peer review by at least two domain experts from a program committee
+        finalized after acceptance. We expect <strong>15&ndash;25 posters</strong> and <strong>6&ndash;8 spotlights</strong>.
+        A best paper award is planned subject to sponsorship.
+      </p>
+
+      <div style="background:#f0f4ff; border-left:4px solid #3273dc; border-radius:6px; padding:14px 18px; margin:1.2rem 0;">
+        <strong>Submission portal:</strong> OpenReview link coming soon.
+        &nbsp;<a href="#" target="_blank"><strong>Submit &rarr;</strong></a>
+      </div>
+
+      <h3>Topics of Interest</h3>
+      <ul>
+        <li>Learning dexterous manipulation from internet- and ego-scale human videos</li>
+        <li>Retargeting, latent actions, and co-training under embodiment mismatch</li>
+        <li>Generative video models for demonstration synthesis and data augmentation</li>
+        <li>Physical fidelity and evaluation of generated manipulation video</li>
+        <li>Action-conditioned video world models as substitute simulators</li>
+        <li>Closed-loop rollout, planning, and policy evaluation with world models</li>
+        <li>Benchmarks, datasets, and metrics unifying supervision, generation, and simulation</li>
+        <li>Deformable-object, granular-media, and multi-finger contact manipulation</li>
+      </ul>
+
+      <h3>Important Dates</h3>
+      <div class="table-container" style="max-width:500px">
+        <table class="table is-striped is-hoverable is-fullwidth is-size-6">
+          <tbody>
+            <tr><td><strong>Submission Deadline</strong></td><td>TBD</td></tr>
+            <tr><td><strong>Acceptance Notification</strong></td><td>TBD</td></tr>
+            <tr><td><strong>Workshop Date</strong></td><td>TBD (CoRL 2026)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Organizers ========== -->
+  <section class="section" style="margin-top:-30px" id="organizers">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Organizers</h2>
+      <div class="columns is-centered is-variable is-0">
+
+        <div class="column is-one-quarter">
+          <a href="https://offjangir.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/yash.png" alt="Yash Jangir">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Yash Jangir</p>
+                <p class="subtitle is-7">Johns Hopkins University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://hychen-naza.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/hongyi.jpg" alt="Hongyi Chen">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Hongyi Chen</p>
+                <p class="subtitle is-7">Carnegie Mellon University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://tenny-yinyijun.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/tenny.png" alt="Tenny Yin">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Tenny Yin</p>
+                <p class="subtitle is-7">Princeton University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://www.andrew.cmu.edu/user/aslakshm/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/arjun.jpg" alt="Arjun Lakshmipathy">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Arjun Lakshmipathy</p>
+                <p class="subtitle is-7">Boston Dynamics</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+      <div class="columns is-centered is-variable is-0">
+
+        <div class="column is-one-quarter">
+          <a href="https://irmakguzey.github.io/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/irmak.jpeg" alt="Irmak Guzey">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Irmak Guzey</p>
+                <p class="subtitle is-7">New York University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://github.com/Little-Podi" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/shenyuan.png" alt="Shenyuan Gao">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Shenyuan Gao</p>
+                <p class="subtitle is-7">HKUST</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://zackory.com/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/zackory.webp" alt="Zackory Erickson">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Zackory Erickson</p>
+                <p class="subtitle is-7">Carnegie Mellon University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="column is-one-quarter">
+          <a href="https://ichnow.ski/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/jeffrey.webp" alt="Jeffrey Ichnowski">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Jeffrey Ichnowski</p>
+                <p class="subtitle is-7">Carnegie Mellon University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+      <div class="columns is-centered is-variable is-0">
+
+        <div class="column is-one-quarter">
+          <a href="https://yonatanbisk.com/" target="_blank">
+            <div class="card">
+              <div class="card-image"><figure class="image">
+                <img class="is-rounded" src="./data/yonatan.webp" alt="Yonatan Bisk">
+              </figure></div>
+              <div class="card-content"><div class="media"><div class="media-content" style="overflow-x:unset">
+                <p class="title is-7 is-spaced">Yonatan Bisk</p>
+                <p class="subtitle is-7">Carnegie Mellon University</p>
+              </div></div></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="content">
+        <p>
+          This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          <br>
+          It borrows the source code of <a href="https://github.com/nerfies/nerfies.github.io">this website</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

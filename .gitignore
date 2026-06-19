@@ -1,0 +1,8 @@
+.DS_Store
+
+# Internal planning doc — contains organizer emails; do not publish
+CORL_WORKSHOP.pdf
+
+# Local editor/agent config
+.claude/
+CLAUDE.md
